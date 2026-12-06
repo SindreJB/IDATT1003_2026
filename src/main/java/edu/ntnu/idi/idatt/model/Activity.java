@@ -58,7 +58,7 @@ import java.util.Set;
  * </ul>
  * A method that throws leaves the activity unchanged.
  */
-public class Activity {
+public final class Activity {
 
   private Person logger;
   private String title;

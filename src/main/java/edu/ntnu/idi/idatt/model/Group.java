@@ -33,7 +33,7 @@ import java.util.Set;
  * </ul>
  * A method that throws leaves the group unchanged.
  */
-public class Group {
+public final class Group {
 
   private String name;
   private final Set<Person> members;
