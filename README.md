@@ -200,4 +200,4 @@ into the report at the end. Code with substantial AI help must also be marked wi
 | Part | Purpose/role | Prompt (short) | Central suggestion from AI | Accepted? | Reason |
 |------|--------------|----------------|----------------------------|-----------|--------|
 | Setup | Project setup (Claude Code) | "I have attached PDFs of the project plan and criteria. Help me create a readme with a project plan containing the AI log." | Maven setup, `.gitignore`, empty `ActivityRegisterApp` and `TextUserInterface`, this README | | |
-| 3 | Menu and robust input (Claude Code) | "Do step 4 from the README" | Numbered menu in `TextUserInterface`; input reading and checking moved to a new `InputReader` that asks again until the input is valid; lists to choose from leave out choices the model would refuse; model exceptions caught per action and shown as messages | | |
+| 3 | Menu and robust input (Claude Code) |

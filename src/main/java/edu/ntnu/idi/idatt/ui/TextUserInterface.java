@@ -294,12 +294,10 @@ public class TextUserInterface {
       System.out.println("Shared with: " + describeRecipients(activity.get()));
       int choice = inputReader.readIntInRange(
           "Share with 1) a person, 2) a group, or 0) done: ", 0, SHARE_WITH_GROUP);
-      if (choice == SHARE_WITH_PERSON) {
-        shareWithPerson(activity.get());
-      } else if (choice == SHARE_WITH_GROUP) {
-        shareWithGroup(activity.get());
-      } else {
-        doneSharing = true;
+      switch (choice) {
+        case SHARE_WITH_PERSON -> shareWithPerson(activity.get());
+        case SHARE_WITH_GROUP -> shareWithGroup(activity.get());
+        default -> doneSharing = true;
       }
     }
   }
