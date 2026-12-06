@@ -56,6 +56,37 @@ public class TextUserInterface {
   private static final int SHARE_WITH_PERSON = 1;
   private static final int SHARE_WITH_GROUP = 2;
 
+  private static final String OPENING_ART = """
+                                        /\\
+                                       /  \\
+                              /\\      /    \\
+                             /  \\    /      \\     /\\
+                            /    \\  /        \\   /  \\
+                           /      \\/          \\_/    \\
+        __________________/                           \\____________________________
+
+                     T R I P   &   A C T I V I T Y   R E G I S T E R
+      """;
+
+  private static final String CLOSING_ART = """
+                                        \\   |   /
+                                      '.  .---.  .'
+                                   ---   (     )   ---
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+                        S E E   Y O U   O N   T H E   T R A I L !
+      """;
+
+  private static final int MENU_COLUMN_TEXT_WIDTH = 35;
+  private static final String MENU_COLUMN_DIVIDER = "+" + "-".repeat(MENU_COLUMN_TEXT_WIDTH + 2)
+      + "+" + "-".repeat(MENU_COLUMN_TEXT_WIDTH + 2) + "+";
+  private static final String MENU_FULL_WIDTH_DIVIDER =
+      "+" + "-".repeat(2 * MENU_COLUMN_TEXT_WIDTH + 5) + "+";
+  private static final String MENU_TWO_COLUMN_ROW_FORMAT = "| %-" + MENU_COLUMN_TEXT_WIDTH
+      + "s | %-" + MENU_COLUMN_TEXT_WIDTH + "s |%n";
+  private static final String MENU_FULL_WIDTH_ROW_FORMAT =
+      "| %-" + (2 * MENU_COLUMN_TEXT_WIDTH + 3) + "s |%n";
+
   private PersonRegister personRegister;
   private GroupRegister groupRegister;
   private ActivityRegister activityRegister;
@@ -84,7 +115,7 @@ public class TextUserInterface {
    */
   public void start() {
     addTestData();
-    System.out.println("Trip and activity register");
+    System.out.print(OPENING_ART);
     try {
       boolean quitChosen = false;
       while (!quitChosen) {
@@ -100,35 +131,55 @@ public class TextUserInterface {
       System.out.println();
       System.out.println("No more input.");
     }
-    System.out.println("Goodbye.");
+    System.out.println();
+    System.out.print(CLOSING_ART);
   }
 
   private void printMenu() {
     System.out.println();
-    System.out.println("=== Main menu ===");
-    System.out.println("Activities");
-    System.out.println("   1. Register an activity");
-    System.out.println("   2. Show all activities");
-    System.out.println("   3. Delete an activity");
-    System.out.println("Search");
-    System.out.println("   4. Activities on a date");
-    System.out.println("   5. Activities in a period");
-    System.out.println("   6. Activities by a logger");
-    System.out.println("   7. Activities containing a word");
-    System.out.println("   8. Activities shared with a person");
-    System.out.println("Sharing");
-    System.out.println("   9. Share an activity");
-    System.out.println("  10. Make an activity private");
-    System.out.println("Persons and groups");
-    System.out.println("  11. Register a person");
-    System.out.println("  12. Register a group");
-    System.out.println("  13. Add a member to a group");
-    System.out.println("  14. Remove a member from a group");
-    System.out.println("  15. Show all persons and groups");
-    System.out.println("Statistics");
-    System.out.println("  16. Number of activities per logger");
-    System.out.println();
-    System.out.println("   0. Quit");
+    System.out.println(MENU_FULL_WIDTH_DIVIDER);
+    System.out.printf(MENU_FULL_WIDTH_ROW_FORMAT, "MAIN MENU");
+    System.out.println(MENU_COLUMN_DIVIDER);
+    printMenuSection(
+        List.of("ACTIVITIES",
+            " 1. Register an activity",
+            " 2. Show all activities",
+            " 3. Delete an activity"),
+        List.of("SHARING",
+            " 9. Share an activity",
+            "10. Make an activity private"));
+    printMenuSection(
+        List.of("SEARCH",
+            " 4. Activities on a date",
+            " 5. Activities in a period",
+            " 6. Activities by a logger",
+            " 7. Activities containing a word",
+            " 8. Activities shared with a person"),
+        List.of("PERSONS AND GROUPS",
+            "11. Register a person",
+            "12. Register a group",
+            "13. Add a member to a group",
+            "14. Remove a member from a group",
+            "15. Show all persons and groups"));
+    printMenuSection(
+        List.of("STATISTICS",
+            "16. Number of activities per logger"),
+        List.of("",
+            " 0. Quit"));
+  }
+
+  /**
+   * Prints two menu sections side by side, followed by a divider line. The shorter section is
+   * padded with empty rows so the columns stay aligned.
+   */
+  private void printMenuSection(List<String> leftColumnLines, List<String> rightColumnLines) {
+    int rowCount = Math.max(leftColumnLines.size(), rightColumnLines.size());
+    for (int row = 0; row < rowCount; row++) {
+      String leftCell = row < leftColumnLines.size() ? leftColumnLines.get(row) : "";
+      String rightCell = row < rightColumnLines.size() ? rightColumnLines.get(row) : "";
+      System.out.printf(MENU_TWO_COLUMN_ROW_FORMAT, leftCell, rightCell);
+    }
+    System.out.println(MENU_COLUMN_DIVIDER);
   }
 
   private void runMenuChoice(int choice) {
