@@ -62,6 +62,13 @@ public class TextUserInterface {
   private InputReader inputReader;
 
   /**
+   * Creates a user interface that is not ready for use until {@link #init()} is called.
+   */
+  public TextUserInterface() {
+    // The registers and the input reader are created in init().
+  }
+
+  /**
    * Prepares the application for use by creating the objects the user interface depends on.
    */
   public void init() {
@@ -435,19 +442,20 @@ public class TextUserInterface {
     Activity skiTrip = new Activity(aisha, "Ski trip to Skistua",
         "First snow of the season.", LocalDateTime.of(2026, 11, 8, 9, 45));
     skiTrip.shareWithPerson(ola);
+    activityRegister.addActivity(skiTrip);
+
     Activity storheiaTrip = new Activity(kari, "Trip to Storheia",
         "Clear weather and a great view from the top.", LocalDateTime.of(2026, 10, 3, 14, 30));
     storheiaTrip.shareWithGroup(hikingClub);
-    Activity cityWalk = new Activity(kari, "City walk along Nidelva",
-        "", LocalDateTime.of(2026, 10, 25, 11, 0));
+    activityRegister.addActivity(storheiaTrip);
+
+    activityRegister.addActivity(new Activity(kari, "City walk along Nidelva",
+        "", LocalDateTime.of(2026, 10, 25, 11, 0)));
+
     Activity cyclingTrip = new Activity(ola, "Cycling around Jonsvatnet",
         "32 km, headwind on the way back.", LocalDateTime.of(2026, 10, 17, 18, 5));
     cyclingTrip.shareWithPerson(aisha);
     cyclingTrip.shareWithGroup(hikingClub);
-
-    activityRegister.addActivity(skiTrip);
-    activityRegister.addActivity(storheiaTrip);
-    activityRegister.addActivity(cityWalk);
     activityRegister.addActivity(cyclingTrip);
   }
 }

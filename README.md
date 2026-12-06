@@ -137,9 +137,9 @@ that says what changed. Push often.
 
 ### Step 5 – Finish
 
-- [ ] CheckStyle reports no (or minimal) violations
+- [x] CheckStyle reports no (or minimal) violations
 - [ ] `mvn compile` and `mvn test` pass on a fresh clone
-- [ ] Javadoc on every public class and method, including get- and set-methods
+- [x] Javadoc on every public class and method, including get- and set-methods
 - [ ] Version in `pom.xml` set to `1.0.0`, tag `v1.0.0`, push with tags
 - [ ] ZIP file and report delivered in Inspera (week 50)
 

@@ -185,7 +185,7 @@ public class InputReader {
         return Optional.empty();
       }
       return Optional.of(number);
-    } catch (NumberFormatException notANumber) {
+    } catch (NumberFormatException invalidNumber) {
       return Optional.empty();
     }
   }
@@ -193,7 +193,7 @@ public class InputReader {
   private static Optional<LocalDate> parseDate(String text) {
     try {
       return Optional.of(LocalDate.parse(text, DATE_FORMATTER));
-    } catch (DateTimeParseException notADate) {
+    } catch (DateTimeParseException invalidDate) {
       return Optional.empty();
     }
   }
@@ -208,7 +208,7 @@ public class InputReader {
         return Optional.empty();
       }
       return Optional.of(dateTime);
-    } catch (DateTimeParseException notADateTime) {
+    } catch (DateTimeParseException invalidDateTime) {
       return Optional.empty();
     }
   }

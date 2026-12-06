@@ -10,6 +10,10 @@ import edu.ntnu.idi.idatt.ui.TextUserInterface;
  */
 public class ActivityRegisterApp {
 
+  private ActivityRegisterApp() {
+    // Only main() is used, so the class is never instantiated.
+  }
+
   /**
    * Starts the application by initializing and then starting the text based user interface.
    *
