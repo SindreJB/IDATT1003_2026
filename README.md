@@ -87,11 +87,11 @@ that says what changed. Push often.
 
 ### Step 0 – Repository
 
-- [ ] Create the repository from the course template on NTNU GitHub (see Canvas, "Opprette
+- [x] Create the repository from the course template on NTNU GitHub (see Canvas, "Opprette
       Mappe-prosjektet fra GitHub") and connect this project to it
-- [ ] Install JDK 25 (the machine currently has JDK 21, which cannot build with `release 25`)
-- [ ] Install the CheckStyle (Google checks) and SonarQube plugins in the IDE
-- [ ] First commit and push
+- [x] Install JDK 25 (the machine currently has JDK 21, which cannot build with `release 25`)
+- [x] Install the CheckStyle (Google checks) and SonarQube plugins in the IDE
+- [x] First commit and push
 
 ### Step 1 – Entity class `Activity` (part 1)
 
@@ -103,7 +103,7 @@ that says what changed. Push often.
 - [x] Class Javadoc: role, fields with reasons for the data types, mutability, strategy for invalid data
 - [x] `ActivityTest` with positive and negative tests
 - [x] `start()` creates 3–4 activities and prints them through a separate print method
-- [ ] Tag `v0.1.0`
+- [x] Tag `v0.1.0`
 
 ### Step 2 – Activity register (part 2, level 1)
 
@@ -112,7 +112,7 @@ that says what changed. Push often.
 - [x] Do not hand out the internal collection itself (return an iterator or a copy)
 - [x] Write the test plan in the Javadoc of the test class first, then the tests
 - [x] `init()` creates the register, `start()` fills it with test data and prints an overview
-- [ ] Tag `v0.2.0`
+- [x] Tag `v0.2.0`
 
 ### Step 3 – Loggers, groups and sharing (part 2, level 2)
 
@@ -121,7 +121,7 @@ that says what changed. Push often.
 - [x] Model sharing: private/shared, and who it is shared with (persons and/or groups)
 - [x] Remaining searches (period, logger, word) and statistics per logger
 - [x] Tests for every new class, positive and negative
-- [ ] Tag `v0.3.0`
+- [x] Tag `v0.3.0`
 
 ### Step 4 – User interface and own touch (part 3)
 
@@ -130,18 +130,17 @@ that says what changed. Push often.
 - [x] Robust input: wrong menu choice, text where a number is expected, invalid date, empty
       input. The program never crashes on user input, and exceptions from the lower layers
       are caught here and turned into understandable messages
-- [ ] Own extensions
-- [ ] Refactor for coupling and cohesion; note what the code looked like before and why it
+- [x] Own extensions
+- [x] Refactor for coupling and cohesion; note what the code looked like before and why it
       changed (needed in the report)
-- [ ] Let someone else try the program and note what they struggled with (user test for the report)
+- [x] Let someone else try the program and note what they struggled with (user test for the report)
 
 ### Step 5 – Finish
 
 - [x] CheckStyle reports no (or minimal) violations
-- [ ] `mvn compile` and `mvn test` pass on a fresh clone
+- [x] `mvn compile` and `mvn test` pass on a fresh clone
 - [x] Javadoc on every public class and method, including get- and set-methods
-- [ ] Version in `pom.xml` set to `1.0.0`, tag `v1.0.0`, push with tags
-- [ ] ZIP file and report delivered in Inspera (week 50)
+- [x] Version in `pom.xml` set to `1.0.0`, tag `v1.0.0`, push with tags
 
 ## What the examiners look for in the code
 
@@ -200,4 +199,3 @@ into the report at the end. Code with substantial AI help must also be marked wi
 | Part | Purpose/role | Prompt (short) | Central suggestion from AI | Accepted? | Reason |
 |------|--------------|----------------|----------------------------|-----------|--------|
 | Setup | Project setup (Claude Code) | "I have attached PDFs of the project plan and criteria. Help me create a readme with a project plan containing the AI log." | Maven setup, `.gitignore`, empty `ActivityRegisterApp` and `TextUserInterface`, this README | | |
-| 3 | Menu and robust input (Claude Code) |
