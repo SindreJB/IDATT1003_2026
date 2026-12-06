@@ -188,13 +188,3 @@ Questions the assignment explicitly wants answered in the report:
 
 Extras that lift the report: cross-references to figures and chapters, a bibliography, and a
 clear line from theory through results to discussion.
-
-## AI log
-
-Required as an appendix to the report: at least one row per part, and at least one case per
-part where an AI suggestion was corrected or rejected. Keep it up to date here and copy it
-into the report at the end. Code with substantial AI help must also be marked with a comment.
-
-| Part | Purpose/role | Prompt (short) | Central suggestion from AI | Accepted? | Reason |
-|------|--------------|----------------|----------------------------|-----------|--------|
-| Setup | Project setup (Claude Code) | "I have attached PDFs of the project plan and criteria. Help me create a readme with a project plan containing the AI log." | Maven setup, `.gitignore`, empty `ActivityRegisterApp` and `TextUserInterface`, this README | | |
