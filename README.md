@@ -13,9 +13,8 @@ Own extensions, refactoring notes and the user test remain.
 Requires JDK 25 and Maven 3.9.
 
 ```
-mvn compile                                              # compile
+mvn compile exec:java                                    # compile and start the application
 mvn test                                                 # run the unit tests
-java -cp target/classes edu.ntnu.idi.idatt.ActivityRegisterApp   # run from the command line
 ```
 
 ## Project structure

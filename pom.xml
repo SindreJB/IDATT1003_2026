@@ -38,6 +38,16 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>3.6.0</version>
       </plugin>
+
+      <!-- Starts the application: mvn compile exec:java -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.1</version>
+        <configuration>
+          <mainClass>edu.ntnu.idi.idatt.ActivityRegisterApp</mainClass>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 </project>
